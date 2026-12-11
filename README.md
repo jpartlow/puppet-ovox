@@ -309,7 +309,10 @@ data as needed to supply the correct configuration for the cluster.
 
 ## Platforms
 
-Platform testing will be done in Github Actions.
+Platform testing is done in Github Actions in the
+[install_tests.yml](./.github/workflows/install_tests.yml).
+
+The OS matrix in this workflow reflects current platform support.
 
 ## Terms
 

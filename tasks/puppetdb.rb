@@ -4,7 +4,7 @@
 require_relative "../lib/ovox/task_dispatch"
 require 'open3'
 
-# Task for interacting with the *puppetserver ca* subcommand.
+# Task for interacting with the *puppetdb* command.
 module Ovox
   class PuppetDB < TaskHelper
     include Ovox::TaskDispatch
