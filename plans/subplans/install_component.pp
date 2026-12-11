@@ -23,10 +23,10 @@ plan ovox::subplans::install_component(
   out::message("Installing ${package} ${version} (${collection})")
 
   if $released {
-    $force_release_package = $install_params['force_release_package']
-    $final_install_params = $force_release_package =~ NotUndef ? {
+    $manage_release_package = $install_params['manage_release_package']
+    $final_install_params = $manage_release_package =~ NotUndef ? {
       true    => {
-        'force_release_package' =>  $force_release_package,
+        'manage_release_package' =>  $manage_release_package,
       },
       default => {},
     } + {

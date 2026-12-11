@@ -14,13 +14,14 @@
 # - openvox_artifacts_url: The URL to the OpenVox artifacts server.
 #   Generally this can be skipped if the packages you are looking for
 #   are on the artifacts.voxpupuli.org server.
-# - force_release_package: If set false, only installs the release
-#   package if it is not already installed. This can save time when
-#   installing multiple openvox packages on a node.
+# - manage_release_package: If set false, does not install the release
+#   package. This can save time when installing multiple openvox
+#   packages on a node, or when openvox repository configuration is
+#   managed separately.
 type Ovox::Openvox_install_params = Struct[{
-  Optional[openvox_version]       => Ovox::Openvox_version,
-  Optional[openvox_collection]    => Ovox::Openvox_collection,
-  Optional[openvox_released]      => Boolean,
-  Optional[openvox_artifacts_url] => Optional[Stdlib::HTTPUrl],
-  Optional[force_release_package] => Boolean,
+  Optional[openvox_version]        => Ovox::Openvox_version,
+  Optional[openvox_collection]     => Ovox::Openvox_collection,
+  Optional[openvox_released]       => Boolean,
+  Optional[openvox_artifacts_url]  => Optional[Stdlib::HTTPUrl],
+  Optional[manage_release_package] => Boolean,
 }]
