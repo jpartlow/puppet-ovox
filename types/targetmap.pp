@@ -7,7 +7,7 @@
 # for the rest of the plans to operate on.
 #
 # Keys:
-# - primary_targets: An array primary host (openvox-server/ca) targets.
+# - primary_targets: An array of primary host (openvox-server/ca) targets.
 #   This must be a single primary for auto-configuration. If more than
 #   one primary is specified, then the cluster's hiera data must be
 #   manually configured.

@@ -95,7 +95,7 @@ plan ovox::subplans::install_openvox(
     # agent installation above, do not take the time to re-download
     # and install the release package and bust the package manager
     # cache in the process.
-    'force_release_package' => false,
+    'manage_release_package' => false,
   } + $install_defaults
   $server_installations = [
     # XXX: There is a minor optimization that could be done here, if

@@ -231,11 +231,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - id: vm-cluster
-        # TODO: set back to v1 after dependent prs merged
-        uses: jpartlow/nested_vms@provide-kvm-ref-as-input
+        uses: jpartlow/nested_vms@v1
         with:
-          # TODO: remove kat_ref after dependent prs merged
-          kat_ref: resolve-fqdn-for-inventory
+          # TODO: remove kat_ref after dependent prs merged and
+          # released
+          kat_ref: main
           cluster_id: ${{ matrix.cluster.id }}
           os: ${{ matrix.os[0] }}
           os-version: ${{ matrix.os[1] }}

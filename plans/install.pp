@@ -102,7 +102,7 @@
 #   automatically if it exists (set or calculated from
 #   $ovdb_lb_hosts).
 # @param capture_apply_reports If set to true, writes apply result
-#   output to a module local ./reports director during the configure
+#   output to a module local ./reports directory during the configure
 #   stage so the reports can be reviewed for debugging.
 plan ovox::install(
   String[1]  $cluster_id,
@@ -184,7 +184,7 @@ plan ovox::install(
   )
   out::message("Installed versions: ${stdlib::to_json_pretty($version_map)}")
 
-  # Configure openvox services/Install PostgreSQL
+  # Configure Openvox services/Install PostgreSQL
   run_plan('ovox::subplans::configure',
     'cluster_id'             => $cluster_id,
     'target_map'             => $target_map,

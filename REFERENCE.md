@@ -1148,19 +1148,20 @@ Keys:
 - openvox_artifacts_url: The URL to the OpenVox artifacts server.
   Generally this can be skipped if the packages you are looking for
   are on the artifacts.voxpupuli.org server.
-- force_release_package: If set false, only installs the release
-  package if it is not already installed. This can save time when
-  installing multiple openvox packages on a node.
+- manage_release_package: If set false, does not install the release
+  package. This can save time when installing multiple openvox
+  packages on a node, or when openvox repository configuration is
+  managed separately.
 
 Alias of
 
 ```puppet
 Struct[{
-  Optional[openvox_version]       => Ovox::Openvox_version,
-  Optional[openvox_collection]    => Ovox::Openvox_collection,
-  Optional[openvox_released]      => Boolean,
-  Optional[openvox_artifacts_url] => Optional[Stdlib::HTTPUrl],
-  Optional[force_release_package] => Boolean,
+  Optional[openvox_version]        => Ovox::Openvox_version,
+  Optional[openvox_collection]     => Ovox::Openvox_collection,
+  Optional[openvox_released]       => Boolean,
+  Optional[openvox_artifacts_url]  => Optional[Stdlib::HTTPUrl],
+  Optional[manage_release_package] => Boolean,
 }]
 ```
 
@@ -1226,7 +1227,7 @@ answers about the cluster architecture, and provides Bolt::Targets
 for the rest of the plans to operate on.
 
 Keys:
-- primary_targets: An array primary host (openvox-server/ca) targets.
+- primary_targets: An array of primary host (openvox-server/ca) targets.
   This must be a single primary for auto-configuration. If more than
   one primary is specified, then the cluster's hiera data must be
   manually configured.
@@ -1663,7 +1664,7 @@ Default value: `undef`
 Data type: `Boolean`
 
 If set to true, writes apply result
-output to a module local ./reports director during the configure
+output to a module local ./reports directory during the configure
 stage so the reports can be reviewed for debugging.
 
 Default value: `false`

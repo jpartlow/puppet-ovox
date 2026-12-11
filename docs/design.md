@@ -57,5 +57,5 @@ cluster infrastructure should simply be including
 `ov_role::${trusted['extensions']['pp_role']}` while providing the
 cluster's hiera data from `./data/cluster/%{cluster_id}`.
 
-Alternately, you could the merge the hiera data and classes into your
+Alternately, you could merge the hiera data and classes into your
 own manifests/control-repo as desired.
